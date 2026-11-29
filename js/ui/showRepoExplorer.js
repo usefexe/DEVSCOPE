@@ -1,7 +1,7 @@
 import { showFileTree } from "./showFileTree.js"
 
 
-export function showRepoExplorer(content){
+export function showRepoExplorer(content,owner,repo){
     const section = document.createElement('section')
     section.classList.add('mx-10')
     section.innerHTML=`<div class="max-w-[1400px] mx-auto mt-8
@@ -186,5 +186,5 @@ export function showRepoExplorer(content){
 </div>`
 
 document.body.appendChild(section)
-showFileTree(content)
+showFileTree(content,owner,repo)
 }

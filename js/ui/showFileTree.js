@@ -2,13 +2,14 @@ import { getFileIcon } from "./getFileIcon.js";
 
 
 
-export function showFileTree(content){
+export function showFileTree(content,owner,repo){
     const fileTree=  document.getElementById("fileTree")
 const fileTreeCount=document.getElementById("fileTreeCount")
     fileTreeCount.textContent=content.length
     content.forEach(el=> {
           if(el.type==='dir'){
              const div = document.createElement('div')
+             div.classList.add('folder')
              div.innerHTML=`<div class="tree-folder">
 
     <div class="folder-item flex items-center gap-3
@@ -29,15 +30,21 @@ const fileTreeCount=document.getElementById("fileTreeCount")
     </div>
 
     <div class="folder-children hidden ml-5 pl-2
-                border-l border-[#293047]">
-
+                border-l border-[#293047]" data-owner='${owner}' data-path="${el.path} data-repo="${repo}">
+   ok
         <!-- Folder contents -->
 
     </div>
 
 </div>`
 fileTree.appendChild(div)
-          }else{
+          }
+    });
+
+ content.forEach(el=> {
+
+
+    if(el.type!=='dir'){
              const div = document.createElement('div')
              div.innerHTML=`<div class="file-item flex items-center gap-3
             px-3 py-2.5 rounded-lg cursor-pointer
@@ -57,8 +64,7 @@ fileTree.appendChild(div)
 fileTree.appendChild(div)
 
           }
-    });
-
+ })
    
 
 }

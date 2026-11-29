@@ -1,6 +1,6 @@
 import { getRepoContent } from "../datafetch/getReposContent.js"
 import { getRepsDetails } from "../datafetch/getreposDetails.js"
-import { showFileTree } from "./showFileTree.js"
+import { fileClick } from "../event/fileClick.js"
 import { showLoading } from "./showLoading.js"
 import { showReposState } from "./showreosDtStat.js"
 import { showRepoExplorer } from "./showRepoExplorer.js"
@@ -15,7 +15,8 @@ export async function renderRepos(){
         showLoading(false)
         showReposState(data)
         const repocontent = await getRepoContent(owner,repo)
-        showRepoExplorer(repocontent)
+        showRepoExplorer(repocontent,owner,repo)
+        fileClick()
        
     }
     

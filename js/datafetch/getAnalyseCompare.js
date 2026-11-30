@@ -1,6 +1,3 @@
-import { comparisonStructure } from "../config.js";
-
-
 
 const prompt = `
 Tu es un assistant d'analyse technique de profils GitHub
